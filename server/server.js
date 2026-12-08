@@ -5,9 +5,22 @@ require("dotenv").config();
 
 const app = express();
 
-app.use(cors({
-  origin: "http://localhost:5173"
-}));
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://brend-stones-eta.vercel.app",
+];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("CORS: Origin not allowed"));
+    },
+  })
+);
 
 app.use(express.json());
 
@@ -20,11 +33,10 @@ app.post("/api/contact", async (req, res) => {
   try {
     const { name, phone, message } = req.body;
 
-    // Ma'lumotlarni tekshirish
     if (!name?.trim() || !phone?.trim() || !message?.trim()) {
       return res.status(400).json({
         success: false,
-        message: "Barcha maydonlarni to'ldiring!"
+        message: "Barcha maydonlarni to'ldiring!",
       });
     }
 
@@ -46,12 +58,12 @@ ${message.trim()}
       {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           chat_id: process.env.CHAT_ID,
-          text
-        })
+          text,
+        }),
       }
     );
 
@@ -62,21 +74,20 @@ ${message.trim()}
 
       return res.status(502).json({
         success: false,
-        message: "Xabarni Telegramga yuborishda xatolik yuz berdi."
+        message: "Xabarni Telegramga yuborishda xatolik yuz berdi.",
       });
     }
 
     return res.status(200).json({
       success: true,
-      message: "Xabaringiz muvaffaqiyatli yuborildi!"
+      message: "Xabaringiz muvaffaqiyatli yuborildi!",
     });
-
   } catch (error) {
     console.error("Server error:", error);
 
     return res.status(500).json({
       success: false,
-      message: "Serverda xatolik yuz berdi."
+      message: "Serverda xatolik yuz berdi.",
     });
   }
 });
