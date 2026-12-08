@@ -16,6 +16,8 @@ import {
 
 import "./Contact.scss";
 
+const API_URL = "https://brend-stones.onrender.com/api/contact";
+
 const contacts = [
   {
     name: "Telegram",
@@ -130,16 +132,13 @@ function Contact({ language = "uz" }) {
     setStatus({ type: "", message: "" });
 
     try {
-      const response = await fetch(
-        "http://localhost:5001/api/contact",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(contactData),
-        }
-      );
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(contactData),
+      });
 
       const result = await response.json();
 
@@ -153,7 +152,6 @@ function Contact({ language = "uz" }) {
       });
 
       form.reset();
-
     } catch (error) {
       console.error("Contact form error:", error);
 
@@ -161,7 +159,6 @@ function Contact({ language = "uz" }) {
         type: "error",
         message: error.message || t.error,
       });
-
     } finally {
       setLoading(false);
     }
@@ -170,7 +167,6 @@ function Contact({ language = "uz" }) {
   return (
     <section className="contact" id="contact">
       <div className="contact-container">
-
         <div className="contact-heading">
           <span className="contact-label">{t.label}</span>
 
@@ -183,7 +179,6 @@ function Contact({ language = "uz" }) {
         </div>
 
         <div className="contact-content">
-
           <div className="contact-info">
             <span className="info-label">{t.info}</span>
 
@@ -268,7 +263,6 @@ function Contact({ language = "uz" }) {
               )}
             </form>
           </div>
-
         </div>
       </div>
     </section>
