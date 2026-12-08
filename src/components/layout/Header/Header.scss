@@ -1,0 +1,133 @@
+
+@use "../../../styles/variables" as *;
+
+.header {
+  height: $header-height;
+  background: rgba(0, 0, 0, 0.96);
+  border-bottom: 1px solid rgba(197, 161, 91, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  &__container {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__logo {
+  display: flex;
+  align-items: center;
+  width: 85px;
+  height: 85px;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+  &__nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+
+    a {
+      color: $ivory;
+      font-size: 14px;
+      transition: 0.3s;
+
+      &:hover {
+        color: $gold;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    select {
+      background: transparent;
+      color: $gold;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-size: 14px;
+
+      option {
+        background: $black;
+      }
+    }
+  }
+
+  &__contact {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border: 1px solid $gold;
+    color: $gold;
+    font-size: 13px;
+    transition: 0.3s;
+
+    &:hover {
+      background: $gold;
+      color: $black;
+    }
+  }
+
+  &__menu {
+    display: none;
+    background: transparent;
+    color: $gold;
+    border: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .header {
+    &__nav {
+      display: none;
+      position: absolute;
+      top: $header-height;
+      left: 0;
+      width: 100%;
+      background: $black;
+      padding: 30px;
+      flex-direction: column;
+      align-items: flex-start;
+      border-bottom: 1px solid $gold;
+
+      &.active {
+        display: flex;
+      }
+    }
+
+    &__actions {
+      margin-left: auto;
+      margin-right: 20px;
+    }
+
+    &__contact {
+      display: none;
+    }
+
+    &__menu {
+      display: block;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    &__logo {
+      width: 68px;
+      height: 68px;
+    }
+  }
+}
